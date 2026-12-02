@@ -1,0 +1,87 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact form</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="validation.js" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="intro">
+            <div class="header">
+                <h1>Contact form</h1>
+
+                <button
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Switch to dark theme"
+                    aria-pressed="false"
+                >
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-label">Dark mode</span>
+                </button>
+            </div>
+
+            <p>
+               Client-side form validation.
+            </p>
+        </header>
+
+        <form id="contact-form" novalidate>
+            <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+                <h2>Please check the following</h2>
+                <ul id="error-list"></ul>
+            </div>
+
+            <div class="field">
+                <label for="name">Full name <span aria-hidden="true">*</span></label>
+                <input id="name" name="name" autocomplete="name" required minlength="2"
+                       aria-describedby="name-hint name-error">
+                <small id="name-hint">Enter at least 2 characters.</small>
+                <small class="field-error" id="name-error"></small>
+            </div>
+
+            <div class="field">
+                <label for="email">Email address <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required
+                       aria-describedby="email-error">
+                <small class="field-error" id="email-error"></small>
+            </div>
+
+            <div class="field">
+                <label for="subject">Subject <span aria-hidden="true">*</span></label>
+                <select id="subject" name="subject" required aria-describedby="subject-error">
+                    <option value="">Choose a subject</option>
+                    <option value="general">General enquiry</option>
+                    <option value="support">Technical support</option>
+                    <option value="other">Other</option>
+                </select>
+                <small class="field-error" id="subject-error"></small>
+            </div>
+
+            <div class="field">
+                <label for="message">Message <span aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="5" required minlength="10"
+                          maxlength="1000" aria-describedby="message-hint message-error"></textarea>
+                <small id="message-hint">10–1,000 characters.</small>
+                <small class="field-error" id="message-error"></small>
+            </div>
+
+            <div class="form-controls">
+                <button type="button" class="clear">Clear form</button>
+                <button type="submit" class="submit">Validate form</button>
+            </div>
+
+            <p id="success-message" class="success" role="status" hidden>
+                The form is valid.
+            </p>
+
+            <p class="footnote">Fields marked * are required.</p>
+        </form>
+    </main>
+</body>
+</html>
